@@ -48,21 +48,32 @@ class _ItensPageState extends State<ItensPage> {
                   ),
                   Column(
                     children: [
-                      const Text("Estoque", style: TextStyle(fontSize: 12, color: Colors.grey)),
+                      const Text(
+                        "Estoque",
+                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                      ),
                       Text(
                         "${item.quantityinstock}",
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
-                          color: item.quantityinstock > 0 ? Colors.green : Colors.red,
+                          color: item.quantityinstock > 0
+                              ? Colors.green
+                              : Colors.red,
                         ),
                       ),
                     ],
                   ),
                   Column(
                     children: [
-                      Text("Compra: R\$ ${item.valuebuy.toStringAsFixed(2)}", style: const TextStyle(fontSize: 12)),
-                      Text("Venda: R\$ ${item.valuesell.toStringAsFixed(2)}", style: const TextStyle(fontSize: 12)),
+                      Text(
+                        "Compra: R\$ ${item.valuebuy.toStringAsFixed(2)}",
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                      Text(
+                        "Venda: R\$ ${item.valuesell.toStringAsFixed(2)}",
+                        style: const TextStyle(fontSize: 12),
+                      ),
                     ],
                   ),
                   Row(
@@ -189,7 +200,7 @@ class _ItensPageState extends State<ItensPage> {
                       valueSellController.text.replaceAll(',', '.'),
                     ) ??
                     0.0;
-                
+
                 // Quantity is managed via stock entry/transactions only
 
                 if (name.isNotEmpty) {
